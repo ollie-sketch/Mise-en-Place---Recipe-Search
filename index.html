@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Mise en Place — Recipe Search</title>
+  <link rel="stylesheet" href="style.css" />
+  <script defer src="script.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <p class="header-eyebrow">Curated Kitchen</p>
+    <h1>Mise en <em>Place</em></h1>
+    <p class="header-sub">Discover recipes from every corner of the world</p>
+    <div class="search-wrap">
+      <input id="searchInput" type="text" placeholder="Search a meal — chicken, pasta, sushi…" />
+      <button id="searchBtn">Search</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- Spinner -->
+  <div class="spinner-wrap" id="spinner"><div class="spinner"></div></div>
+
+  <!-- Welcome / Suggestions -->
+  <div class="welcome-state" id="welcomeState">
+    <p class="decor">What shall we cook today?</p>
+    <div class="welcome-divider"></div>
+    <p style="font-size:0.85rem;color:var(--muted);">Try one of these to get started</p>
+    <div class="suggestion-chips">
+      <span class="chip" data-q="chicken">Chicken</span>
+      <span class="chip" data-q="pasta">Pasta</span>
+      <span class="chip" data-q="salmon">Salmon</span>
+      <span class="chip" data-q="beef stew">Beef Stew</span>
+      <span class="chip" data-q="chocolate cake">Chocolate Cake</span>
+      <span class="chip" data-q="sushi">Sushi</span>
+      <span class="chip" data-q="tacos">Tacos</span>
+      <span class="chip" data-q="risotto">Risotto</span>
+    </div>
+  </div>
+
+  <!-- Empty / Not found -->
+  <div class="empty-state" id="emptyState">
+    <div class="empty-icon">🍽</div>
+    <h2>No recipes found</h2>
+    <p>Try a different ingredient or dish name</p>
+  </div>
+
+  <!-- Results -->
+  <div id="resultsSection" style="display:none;">
+    <div class="results-header">
+      <span class="results-title" id="resultsTitle"></span>
+      <span class="results-count" id="resultsCount"></span>
+    </div>
+    <div id="grid"></div>
+  </div>
+</main>
+
+<!-- Modal -->
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal" id="modal">
+    <button class="modal-close" id="modalClose">✕</button>
+    <div class="modal-hero">
+      <img id="modalImg" src="" alt="" />
+      <div class="modal-hero-overlay"></div>
+      <div class="modal-hero-text">
+        <p class="modal-category" id="modalCategory"></p>
+        <h2 class="modal-title" id="modalName"></h2>
+      </div>
+    </div>
+    <div class="modal-body">
+      <div>
+        <p class="modal-section-title">Ingredients</p>
+        <ul class="ingredients-list" id="modalIngredients"></ul>
+      </div>
+      <div>
+        <p class="modal-section-title">Instructions</p>
+        <p class="instructions-text" id="modalInstructions"></p>
+      </div>
+    </div>
+    <div class="modal-footer" id="modalTags"></div>
+  </div>
+</div>
+
+<footer>
+  Powered by <a href="https://www.themealdb.com" 
+  target="_blank" 
+  style="color:var(--terracotta);text-decoration:none;">TheMealDB</a> &nbsp;·&nbsp; Mise en Place
+</footer>
+
+</body>
+</html>
